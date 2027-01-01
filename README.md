@@ -36,7 +36,7 @@ The personal account must already be a member of the destination group and have 
 
 ## Daily Meta Ads report sync
 
-The `Sync Meta Ads report to Google Sheets` workflow runs every day at **06:00 Asia/Ho_Chi_Minh** and retrieves the previous Vietnam calendar day from the Meta Marketing API. It writes campaign rows sorted by spend (highest first) to **Data gốc tải về!N3:T**, replacing the previous snapshot and clearing any leftover rows. It leaves the sheet header, formatting, and all other columns unchanged. You can also start it from **Actions → Sync Meta Ads report to Google Sheets → Run workflow**.
+The `Lấy chi tiêu` workflow runs every day at **06:00 Asia/Ho_Chi_Minh** and retrieves the previous Vietnam calendar day from the Meta Marketing API. When started manually from **Actions → Lấy chi tiêu → Run workflow**, enter the requested report date in `YYYY-MM-DD` format. It writes campaign rows sorted by spend (highest first) to **Data gốc tải về!N3:T**, replacing the previous snapshot and clearing any leftover rows. It leaves the sheet header, formatting, and all other columns unchanged. 
 
 The current account list is supplied as one comma-separated or newline-separated `META_AD_ACCOUNT_IDS` secret. Use numeric ad account IDs, with or without the `act_` prefix. The Meta token must have `ads_read` access to every listed account. For scheduled use, Meta recommends an expiring system user token; rotate the GitHub secret when that token expires.
 
