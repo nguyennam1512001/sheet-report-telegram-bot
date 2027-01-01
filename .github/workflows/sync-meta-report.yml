@@ -1,10 +1,15 @@
-name: Sync Meta Ads report to Google Sheets
+name: Lấy chi tiêu
 
 on:
   schedule:
     - cron: '0 6 * * *'
       timezone: Asia/Ho_Chi_Minh
   workflow_dispatch:
+    inputs:
+      report_date:
+        description: Ngày báo cáo cần lấy (YYYY-MM-DD)
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -30,11 +35,12 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Fetch yesterday's Meta Ads report and update Google Sheets
+      - name: Fetch selected Meta Ads report date and update Google Sheets
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_AD_ACCOUNT_IDS: ${{ secrets.META_AD_ACCOUNT_IDS }}
+          REPORT_DATE: ${{ inputs.report_date }}
           META_SPREADSHEET_ID: 1b2LicgoITF-PJdqPVGBRqR-imkYIqidZzufWDCYJqxU
           META_SHEET_NAME: Data gốc tải về
         run: node scripts/sync-meta-report.js
