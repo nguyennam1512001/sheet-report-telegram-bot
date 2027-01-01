@@ -50,7 +50,7 @@ function getReportDate() {
   const requested = String(REPORT_DATE || '').trim();
   if (!requested) return getYesterdayInVietnam();
 
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(requested)) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(requested)) {
     throw new Error('REPORT_DATE must use YYYY-MM-DD format.');
   }
   const parsed = new Date(requested + 'T00:00:00.000Z');
