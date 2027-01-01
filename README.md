@@ -34,6 +34,20 @@ The personal account must already be a member of the destination group and have 
 
 **Security:** The session string grants access to the Telegram account. Treat it like a password. Never paste it into chat, commit it to the repository, or expose it in workflow logs. If it leaks, terminate the corresponding Telegram session from an official Telegram app and generate a new one.
 
+## Daily Meta Ads report sync
+
+The `Lấy chi tiêu` workflow runs every day at **06:00 Asia/Ho_Chi_Minh** and retrieves the previous Vietnam calendar day from the Meta Marketing API. When started manually from **Actions → Lấy chi tiêu → Run workflow**, enter the requested report date in `YYYY-MM-DD` format. It writes campaign rows sorted by spend (highest first) to **Data gốc tải về!N3:T**, replacing the previous snapshot and clearing any leftover rows. It leaves the sheet header, formatting, and all other columns unchanged.
+
+The current account list is supplied as one comma-separated or newline-separated `META_AD_ACCOUNT_IDS` secret. Use numeric ad account IDs, with or without the `act_` prefix. The Meta token must have `ads_read` access to every listed account. For scheduled use, Meta recommends an expiring system user token; rotate the GitHub secret when that token expires.
+
+Add these repository Actions secrets:
+
+- `META_ACCESS_TOKEN` — Meta system user access token. Do not commit it or paste it into chat.
+- `META_AD_ACCOUNT_IDS` — the ad account IDs to include.
+- `GOOGLE_SERVICE_ACCOUNT_JSON` — the service account credentials already used by this repository. The service account must have **Editor** access to the target spreadsheet, because this workflow writes cell values.
+
+The report maps Meta campaign fields to the sheet as follows: account ID, campaign ID, campaign name, current campaign effective status, spend, post comments, and messaging conversations started. Comment and message metrics use Meta action types `comment` and `onsite_conversion.messaging_conversation_started_7d`.
+
 ## Run
 
 Open **Actions → Export Sheets to Telegram (manual) → Run workflow**. The workflow uses the saved session and does not ask for a login code on each run.
