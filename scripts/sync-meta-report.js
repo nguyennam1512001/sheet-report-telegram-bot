@@ -8,6 +8,7 @@ const SHEET_NAME = process.env.META_SHEET_NAME || 'Data gốc tải về';
 const GOOGLE_SERVICE_ACCOUNT_JSON = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
 const META_ACCESS_TOKEN = process.env.META_ACCESS_TOKEN;
 const META_AD_ACCOUNT_IDS = process.env.META_AD_ACCOUNT_IDS;
+const REPORT_DATE = process.env.REPORT_DATE;
 
 function required(value, name) {
   if (!value || !String(value).trim()) {
@@ -45,6 +46,19 @@ function getYesterdayInVietnam() {
   return yesterday.toISOString().slice(0, 10);
 }
 
+function getReportDate() {
+  const requested = String(REPORT_DATE || '').trim();
+  if (!requested) return getYesterdayInVietnam();
+
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(requested)) {
+    throw new Error('REPORT_DATE must use YYYY-MM-DD format.');
+  }
+  const parsed = new Date(requested + 'T00:00:00.000Z');
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== requested) {
+    throw new Error('REPORT_DATE must be a valid calendar date.');
+  }
+  return requested;
+}
 function quoteSheetName(name) {
   return `'${name.replace(/'/g, "''")}'`;
 }
@@ -210,7 +224,7 @@ async function writeSnapshot(rows) {
 async function main() {
   required(META_ACCESS_TOKEN, 'META_ACCESS_TOKEN');
   const accountIds = parseAccountIds(META_AD_ACCOUNT_IDS);
-  const reportDate = getYesterdayInVietnam();
+  const reportDate = getReportDate();
   console.log(`Fetching campaign report for ${reportDate} (${TIME_ZONE}) across ${accountIds.length} ad accounts.`);
 
   const rows = [];
