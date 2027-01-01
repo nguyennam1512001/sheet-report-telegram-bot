@@ -101,6 +101,7 @@ async function fetchAccountRows(accountId, reportDate) {
 
   const campaigns = await graphGetAll(`${accountPath}/campaigns`, {
     fields: 'id,effective_status',
+    effective_status: JSON.stringify(['ACTIVE', 'PAUSED', 'DELETED', 'ARCHIVED', 'IN_PROCESS', 'WITH_ISSUES']),
     limit: 500,
   });
   const statusByCampaignId = new Map(
