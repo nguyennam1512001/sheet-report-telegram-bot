@@ -7,12 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       report_date:
-        description: Ngày báo cáo cần lấy (YYYY-MM-DD)
-        required: true
-        type: string
-    inputs:
-      report_date:
-        description: Ngày báo cáo cần lấy (YYYY-MM-DD)
+        description: 'Ngày báo cáo cần lấy (YYYY-MM-DD)'
         required: true
         type: string
 
@@ -45,7 +40,6 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_AD_ACCOUNT_IDS: ${{ secrets.META_AD_ACCOUNT_IDS }}
-          REPORT_DATE: ${{ inputs.report_date }}
           REPORT_DATE: ${{ inputs.report_date }}
           META_SPREADSHEET_ID: 1b2LicgoITF-PJdqPVGBRqR-imkYIqidZzufWDCYJqxU
           META_SHEET_NAME: Data gốc tải về
