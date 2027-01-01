@@ -18,11 +18,11 @@ function required(value, name) {
 
 function parseAccountIds(value) {
   const ids = required(value, 'META_AD_ACCOUNT_IDS')
-    .split(/[\\s,;]+/)
+    .split(/[\s,;]+/)
     .map((id) => id.trim().replace(/^act_/i, ''))
     .filter(Boolean);
 
-  if (ids.some((id) => !/^\\d+$/.test(id))) {
+  if (ids.some((id) => !/^\d+$/.test(id))) {
     throw new Error('META_AD_ACCOUNT_IDS must contain numeric ad account IDs separated by commas or newlines.');
   }
 
